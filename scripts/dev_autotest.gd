@@ -217,7 +217,9 @@ func _bathroom(want: Dictionary) -> void:
 func _knobs(c: ConsoleView) -> void:
 	_release_all()
 	for i in 3:
-		if not c.is_green(i):
+		# A row that slips has to go well into the green, not only over the edge.
+		var short: bool = i == 2 and c.slipping > 0.0 and c.values[i] < 0.68
+		if not c.is_green(i) or short:
 			if c.selected != i:
 				_tap(KEY_RIGHT)
 			else:

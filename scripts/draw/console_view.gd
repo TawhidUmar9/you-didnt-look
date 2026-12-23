@@ -11,6 +11,7 @@ const KNOB_Y := 420.0
 const SLOT := Rect2(490, 498, 300, 16)
 const GREEN := Color("#93A08F")     # hardly a colour: two greys that lean apart
 const RED := Color("#A58A84")
+const SLIPS_TO := 0.4                # row C falls no further than this
 
 var labels: Array = ["ROW A", "ROW B", "ROW C"]
 var values: Array[float] = [0.12, 0.8, 0.3]
@@ -21,6 +22,7 @@ var live := false                    # accepts the player's hands
 var selected := 0
 var only := -1                       # when 0 or more, the one knob that turns
 var powered := true
+var slipping := 0.0                  # how fast row C falls towards AWAKE when nobody turns it
 
 var _shown: Array[float] = [0.12, 0.8, 0.3]
 var _needle_shown := 0.1
@@ -145,6 +147,9 @@ func _process(delta: float) -> void:
 		var dir := Input.get_axis("move_down", "move_up")
 		if dir != 0.0:
 			turn(selected, dir * 0.42 * delta)
+		var held := _drag == 2 or (dir != 0.0 and selected == 2)
+		if slipping > 0.0 and not held and values[2] > SLIPS_TO:
+			values[2] = maxf(SLIPS_TO, values[2] - slipping * delta)
 		if not single_needle:
 			var ok := is_green(0) and is_green(1) and is_green(2)
 			_held_for = _held_for + delta if ok else 0.0

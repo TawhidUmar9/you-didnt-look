@@ -167,6 +167,9 @@ func _read_save() -> Dictionary:
 			continue
 		if not (data.get(key) is float or data.get(key) is bool):
 			return {}
-	if not StoryFlow.is_valid(int(data["part"]), int(data["day"]) - int(data["refusals"]), int(data["step"])):
+	var beat_ := int(data["day"]) - int(data["refusals"])
+	if not StoryFlow.is_valid(int(data["part"]), beat_, int(data["step"])):
 		return {}
+	# Saved in a bathroom that the story now skips: go on in the kitchen.
+	data["step"] = float(maxi(int(data["step"]), StoryFlow.first_step(int(data["part"]), beat_)))
 	return data

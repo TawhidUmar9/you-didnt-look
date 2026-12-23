@@ -205,6 +205,10 @@ func _damaged_saves() -> void:
 	old.store_string(JSON.stringify(older))
 	old.close()
 	_check("a save from before the excuses still loads", GameState.has_save() and GameState.load_save())
+	# Saved in the bathroom of day 4, which the story now skips.
+	GameState.start_at(1, 4, 0)
+	GameState.save()
+	_check("a save in a skipped bathroom goes on in the kitchen", GameState.saved_chapter() == 3 and GameState.load_save() and StoryFlow.current() == "kitchen")
 	DirAccess.remove_absolute(GameState.save_path)
 	main.show_title()
 	await _pause(0.5)
@@ -217,7 +221,7 @@ func _every_checkpoint() -> void:
 	var bad: Array[String] = []
 	var places: Array = []
 	for beat in range(1, StoryFlow.LAST_DAY + 1):
-		for s in StoryFlow.steps(1, beat).size():
+		for s in range(StoryFlow.first_step(1, beat), StoryFlow.steps(1, beat).size()):
 			places.append([1, beat, s])
 	for part: int in [2, 3]:
 		for s in StoryFlow.steps(part, 1).size():
@@ -565,7 +569,7 @@ func _places() -> void:
 	var last := 0
 	var ok := true
 	for beat in range(1, StoryFlow.LAST_DAY + 1):
-		for s in StoryFlow.steps(1, beat).size():
+		for s in range(StoryFlow.first_step(1, beat), StoryFlow.steps(1, beat).size()):
 			var c := StoryFlow.chapter_at(1, beat, s)
 			ok = ok and c >= last
 			last = c
@@ -579,6 +583,13 @@ func _places() -> void:
 		var c: Array = StoryFlow.CHAPTERS[i]
 		ok = ok and StoryFlow.is_valid(c[0], c[1], c[2]) and StoryFlow.chapter_at(c[0], c[1], c[2]) == i
 	_check("the chapters follow the story", ok)
+	var starts: Array[String] = []
+	for beat in range(2, 9):
+		GameState.start_at(1, beat - 1, StoryFlow.DAY.size() - 1)
+		StoryFlow.advance()
+		starts.append(StoryFlow.current())
+	_check("only days 4 and 5 begin in the kitchen %s" % [starts],
+		starts == (["bathroom", "bathroom", "kitchen", "kitchen", "bathroom", "bathroom", "bathroom"] as Array[String]))
 
 
 func _all_chapters() -> void:

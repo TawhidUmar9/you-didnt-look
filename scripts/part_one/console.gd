@@ -1,27 +1,37 @@
 extends StoryScene
 ## Scene 1.4 and every shift after it: three needles, one slip.
 ## From day 7 the slip asks questions. On day 12 the inspector is already there.
+## Days 1 to 3 and 6 are the job as it is. On the others something is off: row C
+## will not stay asleep (4, and worse on 7), or there is nothing left to turn (5, 8).
 
 const REASONS := ["VALVE FAULT", "RECALIBRATION", "LEAVE BLANK"]
 const FOUND := ["none found.", "none ordered."]
 ## Transferred from rows A, B and C, by day. Row C is his row. It stays at none
 ## until the day after he gives one of them a name.
 const SLIPS := {1: [2, 1, 0], 2: [3, 1, 0], 3: [1, 2, 0], 4: [2, 2, 0], 5: [2, 1, 1], 6: [4, 2, 1]}
+const SLIPPING := {4: 0.035, 7: 0.07}
 const SLIP_UP := Vector2(640, 300)
 
 var console: ConsoleView
 var slip: Slip
 var _beat := 1
+var _first := true
 
 
 func build() -> void:
 	_beat = GameState.beat()
+	_first = _beat == 1 and GameState.refusals == 0
 	console = ConsoleView.new()
-	if _beat > 1:
+	if not _first:
 		# A shorter shift: the knobs are nearly where he left them.
 		console.set_values([0.47, 0.52, 0.55] as Array[float])
 	if _beat > 2:
 		console.set_values([0.62, 0.36, 0.5] as Array[float])
+	if SLIPPING.has(_beat):
+		console.set_values([0.42, 0.36, 0.66] as Array[float])
+		console.slipping = SLIPPING[_beat]
+	elif _beat == 5:
+		console.set_values([0.63, 0.36, 0.7] as Array[float])
 	world.add_child(console)
 
 
@@ -30,7 +40,14 @@ func run() -> void:
 	if _beat == 12:
 		await _suspended()
 	else:
-		await _turn_knobs()
+		if _beat == 5:
+			await wait(0.9)
+			await main.say("All green already. You haven't touched it.")
+		elif _beat == 8:
+			await wait(0.6)
+			main.mutter("It starts asking before I've sat down.")
+		else:
+			await _turn_knobs()
 		if _beat >= 7:
 			await _question()
 		else:
@@ -40,16 +57,20 @@ func run() -> void:
 
 ## No instructions are given.
 func _turn_knobs() -> void:
-	await wait(0.7 if _beat == 1 else 0.3)
-	if _beat == 1:
+	await wait(0.7 if _first else 0.3)
+	if _first:
 		main.mutter("Row A, row B, row C. How much each row is given, to keep it calm. Get them all into the green.")
+	elif _beat == 4:
+		main.mutter("Row C won't stay asleep.")
+	elif _beat == 7:
+		main.mutter("Row C again. It's slipping faster.")
 	console.live = true
 	want = {"type": "knobs", "console": console}
 	await console.all_green
 	want = {}
 	Sound.play("lamp", -14.0)
 	await wait(0.3)
-	if _beat == 1:
+	if _first:
 		await main.say("All green. That's it. That's the whole job.")
 
 

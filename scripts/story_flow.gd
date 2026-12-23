@@ -8,6 +8,9 @@ const DAYS := {
 	13: ["bathroom", "alone"],
 }
 const LAST_DAY := 13
+## Mornings that begin at the kitchen table. By then the wash says nothing new.
+## The bathroom is skipped, not taken out of the day, so that older saves still fit.
+const FROM_THE_KITCHEN := [4, 5]
 const LEDGER := ["manifest", "first_signature", "second_signature", "rule", "the_years"]
 const SLIVER := ["fog", "sliver", "pages", "house_and_hand", "mine_knock", "rhythm", "page_in_gap",
 	"that", "changing_shape", "halves", "panel", "way_up", "roof", "fence", "door"]
@@ -20,8 +23,8 @@ const CHAPTERS := [
 	[1, 1, 0, "Day 1", "The lever"],
 	[1, 2, 0, "Day 2", "The pencil"],
 	[1, 3, 0, "Day 3", "Blank pages"],
-	[1, 4, 0, "Day 4", "A name"],
-	[1, 5, 0, "Day 5", "A house"],
+	[1, 4, 1, "Day 4", "A name"],
+	[1, 5, 1, "Day 5", "A house"],
 	[1, 6, 0, "Day 6", "The empty seat"],
 	[1, 7, 0, "Day 7", "One plate"],
 	[1, 8, 0, "Day 8", "A gap in the fence"],
@@ -83,6 +86,11 @@ static func steps(part: int, beat: int) -> Array:
 	return []
 
 
+## Where a day begins.
+static func first_step(part: int, beat: int) -> int:
+	return 1 if part == 1 and beat in FROM_THE_KITCHEN else 0
+
+
 static func is_valid(part: int, beat: int, step: int) -> bool:
 	return part in [1, 2, 3] and beat >= 1 and beat <= LAST_DAY and step >= 0 and step < steps(part, beat).size()
 
@@ -111,6 +119,7 @@ static func advance() -> String:
 	GameState.step = 0
 	if GameState.part == 1 and GameState.beat() < LAST_DAY:
 		GameState.day += 1
+		GameState.step = first_step(1, GameState.beat())
 		return ""
 	if GameState.part < 3:
 		GameState.part += 1

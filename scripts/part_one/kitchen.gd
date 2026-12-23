@@ -47,6 +47,9 @@ func _breakfast() -> void:
 	if standing:
 		_stand()
 	await wait(1.4 if full else 0.8)
+	# On the other days the bathroom has said it already.
+	if _beat in StoryFlow.FROM_THE_KITCHEN:
+		await main.say("Day %d. Morning." % GameState.day)
 	await _two_lines()
 	if _beat == 2:
 		await main.say("Same drawing as yesterday. She must really like that one.")
