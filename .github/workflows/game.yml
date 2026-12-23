@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 env:
-  GODOT: 4.7.1-stable
+  GODOT_VERSION: 4.7.1-stable
   FROM: https://github.com/godotengine/godot-builds/releases/download
 
 jobs:
@@ -52,13 +52,13 @@ jobs:
         id: template
         with:
           path: ~/.local/share/godot/export_templates
-          key: web-template-${{ env.GODOT }}
+          key: web-template-${{ env.GODOT_VERSION }}
       - name: Get the web export template
         if: steps.template.outputs.cache-hit != 'true'
         run: |
-          curl -sSfL -o "$RUNNER_TEMP/t.zip" "$FROM/$GODOT/Godot_v${GODOT}_export_templates.tpz"
+          curl -sSfL -o "$RUNNER_TEMP/t.zip" "$FROM/$GODOT_VERSION/Godot_v${GODOT_VERSION}_export_templates.tpz"
           echo "afcc83d8d3d298038f19c58744a0d660fa75dd4baa33cb55d1011bb2565a2a8c2381728924564cb909e37c205a23f21b521b23bd057993afd43ae4da0b2f9d47  $RUNNER_TEMP/t.zip" | sha512sum -c
-          dir=~/.local/share/godot/export_templates/${GODOT/-/.}
+          dir=~/.local/share/godot/export_templates/${GODOT_VERSION/-/.}
           mkdir -p "$dir"
           unzip -j "$RUNNER_TEMP/t.zip" templates/web_nothreads_release.zip templates/version.txt -d "$dir"
       - name: Build the page
