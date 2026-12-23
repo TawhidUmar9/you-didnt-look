@@ -1,0 +1,17 @@
+The only recorded sounds in the game. tools/make_sounds.py cuts them, filters them
+and puts them in a room, and writes audio/laugh.wav, laugh_again.wav, cough.wav and scream.wav.
+
+laugh_children.wav
+  "Laughter of Children", sound 1660, by Joseph Sardin, BigSoundBank
+  https://bigsoundbank.com/laughter-of-children-s1660.html
+  Licence: CC0 (public domain)
+
+cough.wav (3.6 s to 4.7 s of the original)
+  "Cough 1" by ezwa, PDSounds record 440
+  https://commons.wikimedia.org/wiki/File:Cough_1.ogg
+  Licence: public domain
+
+scream.wav (5.2 s to 5.9 s is used)
+  "Female high-pitched scream SFX" by WuxiaScrub, OpenGameArt
+  https://opengameart.org/node/131040
+  Licence: CC0 (public domain)
