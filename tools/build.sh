@@ -10,6 +10,7 @@ mkdir -p "$OUT"
 touch "$OUT/.gdignore"
 "$GODOT" --headless --path . --import > /dev/null
 "$GODOT" --headless --path . --script tools/licenses.gd -- "$OUT/LICENSES.txt" > /dev/null
+cp LICENSE "$OUT/LICENSE.txt"
 
 if [ $# -eq 0 ]; then
 	mapfile -t presets < <(sed -n 's/^name="\(.*\)"/\1/p' export_presets.cfg)
@@ -33,16 +34,16 @@ for preset in "${presets[@]}"; do
 	case $id in
 		macos)      # Godot has already zipped and signed the app: only add the licences
 			mv "$tmp/$file" "$pack.zip"
-			(cd "$OUT" && zip -q "$pack.zip" LICENSES.txt) ;;
+			(cd "$OUT" && zip -q "$pack.zip" LICENSE.txt LICENSES.txt) ;;
 		linux*)
-			cp "$OUT/LICENSES.txt" "$tmp/"
-			tar -C "$tmp" --owner=0 --group=0 -czf "$pack.tar.gz" "$file" LICENSES.txt ;;
+			cp "$OUT"/LICENSE*.txt "$tmp/"
+			tar -C "$tmp" --owner=0 --group=0 -czf "$pack.tar.gz" "$file" LICENSE.txt LICENSES.txt ;;
 		*)
-			cp "$OUT/LICENSES.txt" "$tmp/"
+			cp "$OUT"/LICENSE*.txt "$tmp/"
 			(cd "$tmp" && zip -qr "$pack.zip" .) ;;
 	esac
 	rm -r "$tmp"
 	ls -sh "$pack".*
 done
-rm "$OUT/LICENSES.txt"
-(cd "$OUT" && sha256sum YouDidntLook-* > SHA256SUMS.txt)
+rm "$OUT"/LICENSE*.txt
+(cd "$OUT" && sha256sum YouDidntLook-"$VERSION"-* > SHA256SUMS.txt)

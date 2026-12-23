@@ -1,0 +1,53 @@
+You Didn't Look is under two licences: one for its code, one for everything else.
+
+
+1. CODE
+
+This covers the files in scripts/, shaders/, scenes/ and tools/ (except
+tools/recordings/), and project.godot and export_presets.cfg. It does not cover
+the story text inside them, which belongs to section 2.
+
+MIT License
+
+Copyright (c) 2026 Tawhid Umar
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+2. STORY, ART AND SOUND
+
+Copyright (c) 2026 Tawhid Umar. All rights reserved.
+
+This covers the name "You Didn't Look", the story, its text and characters,
+the drawings, the sounds, the trailer and the screenshots.
+
+You may play the game, share unmodified copies of it for free, and publish
+videos, streams and screenshots of it, with or without income from them.
+Any other use needs permission from the author.
+
+
+3. PARTS MADE BY OTHERS
+
+These keep their own licences:
+
+- fonts/Caveat.ttf and fonts/CourierPrime-Regular.ttf: SIL Open Font License
+  1.1, see fonts/OFL_Caveat.txt and fonts/OFL_CourierPrime.txt
+- tools/recordings/, and the laugh, cough and scream made from them: public
+  domain, see tools/recordings/SOURCES.txt
+- Godot Engine, inside the builds: MIT License, see LICENSES.txt in each build

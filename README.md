@@ -1,27 +1,33 @@
 # You Didn't Look
 
+[![Tests](https://github.com/TawhidUmar9/you-didnt-look/actions/workflows/game.yml/badge.svg)](https://github.com/TawhidUmar9/you-didnt-look/actions/workflows/game.yml)
+[![Release](https://img.shields.io/github/v/release/TawhidUmar9/you-didnt-look?color=d9ae4a)](https://github.com/TawhidUmar9/you-didnt-look/releases/latest)
+[![Made with Godot 4.7](https://img.shields.io/badge/Godot-4.7-478cbf?logo=godotengine&logoColor=white)](https://godotengine.org)
+
 A quiet, hand-drawn story game in three parts, made with Godot. It has six endings.
+
+**[Play it in your browser](https://tawhidumar9.github.io/you-didnt-look/play/)** · [Watch the trailer](https://tawhidumar9.github.io/you-didnt-look/trailer.mp4) · [Download](https://github.com/TawhidUmar9/you-didnt-look/releases/latest)
+
+[![A girl at a kitchen table says: You didn't look.](docs/teaser.gif)](https://tawhidumar9.github.io/you-didnt-look/trailer.mp4)
 
 You are a scientist. Every morning you have breakfast with your daughter, walk forty steps to the gate, keep the needles in the green, and check Row C. Nobody has asked you to look any closer.
 
-![The title screen](docs/title.jpg)
-
 | | |
 | --- | --- |
-| ![Breakfast](docs/kitchen.jpg) | ![Row C](docs/row_c.jpg) |
+| ![Row C](docs/row_c.jpg) | ![Inside a cell](docs/cell.jpg) |
 
 The story deals with captivity, the loss of a child and medication. Nothing graphic is shown.
 
 ## Play
 
-Download the file for your system from **Releases**, unpack it and start it.
+The quickest way is [in the browser](https://tawhidumar9.github.io/you-didnt-look/play/). Or download the file for your system from [Releases](https://github.com/TawhidUmar9/you-didnt-look/releases/latest), unpack it and start it.
 
 | System | File |
 | --- | --- |
 | Windows 10 or newer | `windows-x86_64.zip`. Use `windows-arm64` on an ARM laptop, `windows-x86_32` on an old 32-bit system |
 | Linux, SteamOS | `linux-x86_64.tar.gz`. There are also `linux-arm64`, `linux-arm32` and `linux-x86_32` |
 | macOS 11 or newer | `macos.zip`, for Apple and Intel chips |
-| Browser | `web.zip`. It has to be served by a web server; opening `index.html` from the disk does not work |
+| Your own website | `web.zip`. It has to be served by a web server; opening `index.html` from the disk does not work |
 
 - **Windows** may say that it protected your PC, because the file is not signed. Choose **More info**, then **Run anyway**.
 - **macOS** blocks the first start, because the app is not notarized. Try to open it once, then go to **System Settings > Privacy & Security** and choose **Open Anyway**.
@@ -69,7 +75,7 @@ godot --headless --path . -- --menutest                        # menus, saves, m
 godot --headless --path . -- --autotest --plan=good --speed=30 # the whole story
 ```
 
-The other plans are `recalibrate`, `routine`, `refuse_once`, `lens`, `blank`, `still`, `ledger`, `patient` and `asleep`. `--from=PART,DAY,STEP` starts later, and `--pad` plays with controller events. The tests never touch your saved game.
+The other plans are `recalibrate`, `routine`, `refuse_once`, `lens`, `blank`, `still`, `ledger`, `patient` and `asleep`. `--from=PART,DAY,STEP` starts later, and `--pad` plays with controller events. The tests never touch your saved game. GitHub runs them on every push, and publishes the browser version when they pass (`.github/workflows/game.yml`).
 
 ## Build
 
@@ -87,3 +93,7 @@ Story, drawings and design by Tawhid.
 - Fonts: Caveat by Impallari Type and Courier Prime by Quote-Unquote Apps, both under the SIL Open Font License (`fonts/`).
 - Recordings, all public domain: laugh by Joseph Sardin (BigSoundBank), cough by ezwa (PDSounds), scream by WuxiaScrub (OpenGameArt). Links are in `tools/recordings/SOURCES.txt`.
 - Made with [Godot Engine](https://godotengine.org).
+
+## Licence
+
+The code is under the MIT License. The story, drawings, sounds and trailer are not: all rights reserved, though you may share the unmodified game for free and make videos of it. The details are in [LICENSE](LICENSE).

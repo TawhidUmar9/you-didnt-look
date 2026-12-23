@@ -1,0 +1,14 @@
+name: Set up Godot
+description: Install Godot and import the project
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        curl -sSfL -o "$RUNNER_TEMP/godot.zip" "$FROM/$GODOT/Godot_v${GODOT}_linux.x86_64.zip"
+        echo "4ccdab7a48eeccbe8819a2fc1f6262f8d72065d98601bcb3743fcbd7ebd39f373758a788ee3293a05ec5b2c48538266c437404312e372225cd2df273945a2de9  $RUNNER_TEMP/godot.zip" | sha512sum -c
+        unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+        mkdir -p ~/.local/bin
+        mv "$RUNNER_TEMP"/godot/Godot_* ~/.local/bin/godot
+        echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+        ~/.local/bin/godot --headless --path . --import

@@ -1,0 +1,75 @@
+# Test every change. When main passes, publish the browser version.
+name: Game
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GODOT: 4.7.1-stable
+  FROM: https://github.com/godotengine/godot-builds/releases/download
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: menus, args: "--menutest" }
+          - { name: part one, args: "--autotest --plan=good --stop=2,13,0 --speed=12" }
+          - { name: parts two and three, args: "--autotest --plan=good --from=2,13,0 --speed=12" }
+          - { name: ledger ending, args: "--autotest --plan=ledger --from=2,13,0 --speed=12" }
+          - { name: asleep ending, args: "--autotest --plan=asleep --from=3,13,5 --speed=12" }
+    name: Test (${{ matrix.name }})
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/godot
+      - run: godot --headless --path . --script tools/check_scripts.gd
+      - run: godot --headless --path . -- ${{ matrix.args }}
+
+  web:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    concurrency: pages
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/godot
+      - uses: actions/cache@v6
+        id: template
+        with:
+          path: ~/.local/share/godot/export_templates
+          key: web-template-${{ env.GODOT }}
+      - name: Get the web export template
+        if: steps.template.outputs.cache-hit != 'true'
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/t.zip" "$FROM/$GODOT/Godot_v${GODOT}_export_templates.tpz"
+          echo "afcc83d8d3d298038f19c58744a0d660fa75dd4baa33cb55d1011bb2565a2a8c2381728924564cb909e37c205a23f21b521b23bd057993afd43ae4da0b2f9d47  $RUNNER_TEMP/t.zip" | sha512sum -c
+          dir=~/.local/share/godot/export_templates/${GODOT/-/.}
+          mkdir -p "$dir"
+          unzip -j "$RUNNER_TEMP/t.zip" templates/web_nothreads_release.zip templates/version.txt -d "$dir"
+      - name: Build the page
+        run: |
+          tools/build.sh Web
+          mkdir public
+          cp site/* docs/*.jpg docs/trailer.mp4 icon.svg fonts/Caveat.ttf fonts/CourierPrime-Regular.ttf public/
+          unzip -q builds/*-web.zip -d public/play
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+      - uses: actions/deploy-pages@v5
+        id: deploy
